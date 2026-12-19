@@ -1,1 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageBridge | 书桥</title>
+  <style>
+    :root {
+      --bg-cream: #fdfbf7;
+      --card-white: #ffffff;
+      --accent: #d97736;
+      --accent-hover: #bf6326;
+      --text-main: #2c2520;
+      --text-muted: #6e6259;
+      --border-soft: #eae3d9;
+      --shadow: 0 4px 16px rgba(44, 37, 32, 0.06);
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      font-family: "Georgia", "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+      line-height: 1.75;
+    }
+
+    header {
+      background-color: var(--card-white);
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 1rem 1.5rem;
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: bold;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .lang-btn {
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .lang-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+    }
+
+    .controls {
+      margin-bottom: 2rem;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      font-size: 1rem;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      background: var(--card-white);
+      color: var(--text-main);
+      margin-bottom: 1rem;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+    }
+
+    .search-box:focus {
+      outline: 2px solid var(--accent);
+      border-color: transparent;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .genre-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .genre-btn {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: all 0.2s;
+    }
+
+    .genre-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .genre-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .story-count {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .story-card {
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.18s, border-color 0.18s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .story-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .card-genre {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-author {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-excerpt {
+      font-size: 0.95rem;
+      color: #4a4039;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .reader-view {
+      display: none;
+      background: var(--card-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 2.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .reader-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .btn-secondary {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: system-ui, -apple-system, sans-serif;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-secondary.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .reader-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .reader-title {
+      font-size: 2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .reader-author {
+      color: var(--text-muted);
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    .reader-body {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 1.12rem;
+    }
+
+    .reader-body p {
+      margin-bottom: 1.35rem;
+    }
+
+    .reader-body.side-by-side {
+      max-width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .bilingual-col h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border-soft);
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    @media (max-width: 768px) {
+      .reader-body.side-by-side {
+        grid-template-columns: 1fr;
+      }
+      .reader-view {
+        padding: 1.4rem;
+      }
+    }
+
+    .go-top-btn {
+      position: fixed;
+      bottom: 1.75rem;
+      right: 1.75rem;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(217, 119, 54, 0.35);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity 0.25s, transform 0.25s, background 0.2s;
+      font-family: system-ui, -apple-system, sans-serif;
+      z-index: 200;
+    }
+
+    .go-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .go-top-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" id="brandBtn">
+        <svg width="40" height="40" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#FDFBF7" stroke="#EAE3D9" stroke-width="2"/>
+          <path d="M10 31C14 29 19 29 24 32C29 29 34 29 38 31V18C34 16 29 16 24 19C19 16 14 16 10 18V31Z" fill="#FFFFFF" stroke="#D97736" stroke-width="2.4" stroke-linejoin="round"/>
+          <path d="M13 27C16.5 21 31.5 21 35 27" stroke="#D97736" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="24" y1="19" x2="24" y2="32" stroke="#D97736" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="brand-title" id="siteTitle">PageBridge</div>
+          <div class="brand-subtitle" id="siteTagline">Public Domain Bilingual Stories</div>
+        </div>
+      </div>
+
+      <button class="lang-btn" id="langToggle">简体中文</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="libraryView">
+      <div class="controls">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Search by title, author, or story text..."
+        />
+        <div class="filter-row">
+          <div class="genre-bar" id="genreBar"></div>
+          <div class="story-count" id="storyCount"></div>
+        </div>
+      </div>
+
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <section id="readerView" class="reader-view">
+      <div class="reader-toolbar">
+        <button class="btn-secondary" id="backBtn">← Back to Stories</button>
+        <button class="btn-secondary" id="compareBtn">Side-by-Side View</button>
+      </div>
+
+      <div class="reader-header">
+        <h1 class="reader-title" id="readerTitle"></h1>
+        <div class="reader-author" id="readerAuthor"></div>
+      </div>
+
+      <div class="reader-body" id="readerBody"></div>
+    </section>
+  </main>
+
+  <button class="go-top-btn" id="goTopBtn">↑ Go to Top</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
